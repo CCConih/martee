@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOUR BRAND — Official Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111;
+    --fg: #f0ede6;
+    --fg-muted: #888;
+    --accent: #f0ede6;
+    --border: rgba(240,237,230,0.12);
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 14px; line-height: 1.6; overflow-x: hidden; }
+
+  a { color: inherit; text-decoration: none; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .ann-bar {
+    background: var(--fg); color: var(--bg);
+    text-align: center; padding: 8px 20px;
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--bg); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+  }
+
+  .header-logo {
+    font-family: var(--font-display);
+    font-size: 22px; letter-spacing: 0.04em;
+    flex: 1;
+  }
+
+  nav { display: flex; gap: 32px; flex: 2; justify-content: center; }
+  nav a {
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--fg-muted); transition: color 0.2s; position: relative;
+  }
+  nav a:hover { color: var(--fg); }
+  nav .has-drop { cursor: pointer; }
+
+  .header-right {
+    flex: 1; display: flex; justify-content: flex-end;
+    align-items: center; gap: 20px;
+  }
+  .header-right a, .header-right button {
+    font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--fg-muted); background: none; border: none; cursor: pointer;
+    transition: color 0.2s;
+  }
+  .header-right a:hover, .header-right button:hover { color: var(--fg); }
+  .cart-btn {
+    border: 1px solid var(--border) !important;
+    padding: 6px 14px; border-radius: 2px;
+    color: var(--fg) !important;
+  }
+  .cart-btn:hover { background: rgba(240,237,230,0.06) !important; }
+
+  /* ─── HERO SLIDER ─── */
+  .hero {
+    position: relative; height: 90vh; overflow: hidden;
+    background: #0a0a0a;
+  }
+  .hero-slide {
+    position: absolute; inset: 0; opacity: 0;
+    transition: opacity 0.8s ease;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    filter: brightness(0.55);
+  }
+  .hero-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-placeholder-pattern {
+    width: 100%; height: 100%; opacity: 0.08;
+    background-image: repeating-linear-gradient(45deg, #fff 0, #fff 1px, transparent 0, transparent 50%);
+    background-size: 20px 20px;
+  }
+  .hero-content {
+    position: absolute; bottom: 80px; left: 60px; max-width: 600px;
+  }
+  .hero-eyebrow {
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--fg-muted); margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(52px, 7vw, 100px);
+    line-height: 0.95; letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    border: 1px solid var(--fg); padding: 12px 28px;
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: background 0.2s, color 0.2s;
+  }
+  .hero-cta:hover { background: var(--fg); color: var(--bg); }
+  .hero-cta svg { width: 16px; height: 16px; }
+
+  .hero-nav {
+    position: absolute; bottom: 80px; right: 60px;
+    display: flex; gap: 8px; align-items: center;
+  }
+  .hero-dot {
+    width: 24px; height: 1px; background: rgba(240,237,230,0.3);
+    cursor: pointer; transition: background 0.2s;
+  }
+  .hero-dot.active { background: var(--fg); width: 48px; }
+
+  /* ─── MARQUEE ─── */
+  .marquee-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden; padding: 14px 0; background: var(--bg2);
+  }
+  .marquee-track {
+    display: flex; gap: 0;
+    animation: marquee 22s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-family: var(--font-display);
+    font-size: 13px; letter-spacing: 0.3em;
+    padding: 0 40px; color: var(--fg-muted);
+    flex-shrink: 0;
+  }
+  .marquee-sep { color: var(--border); padding: 0 8px; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-header {
+    display: flex; align-items: baseline; justify-content: space-between;
+    padding: 60px 40px 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 36px; letter-spacing: 0.04em;
+  }
+  .view-all {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--fg-muted); border-bottom: 1px solid var(--border);
+    padding-bottom: 2px; transition: color 0.2s, border-color 0.2s;
+  }
+  .view-all:hover { color: var(--fg); border-color: var(--fg); }
+
+  /* ─── PRODUCT GRID ─── */
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border);
+  }
+  .product-card {
+    background: var(--bg); cursor: pointer; position: relative; overflow: hidden;
+  }
+  .product-img-wrap {
+    aspect-ratio: 3/4; background: #111; position: relative; overflow: hidden;
+  }
+  .product-img-wrap .img-main,
+  .product-img-wrap .img-hover {
+    position: absolute; inset: 0;
+    transition: opacity 0.4s ease;
+  }
+  .product-img-wrap .img-hover { opacity: 0; }
+  .product-card:hover .img-hover { opacity: 1; }
+  .product-card:hover .img-main { opacity: 0; }
+
+  .product-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  .product-placeholder-label {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+  }
+
+  .product-info { padding: 16px 16px 20px; }
+  .product-name {
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    line-height: 1.4; margin-bottom: 6px; font-weight: 400;
+  }
+  .product-price { font-size: 13px; color: var(--fg-muted); }
+  .product-price s { opacity: 0.4; margin-right: 6px; }
+  .sold-out-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--bg); border: 1px solid var(--border);
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 4px 8px; color: var(--fg-muted);
+  }
+
+  /* ─── ARTIST BANNERS ─── */
+  .artist-section { padding: 0; }
+  .artist-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .artist-card {
+    aspect-ratio: 1 / 1.2;
+    background: var(--bg2);
+    position: relative; overflow: hidden; cursor: pointer;
+    display: flex; align-items: flex-end;
+  }
+  .artist-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .artist-card:hover .artist-bg { transform: scale(1.04); }
+  .artist-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.1) 60%);
+  }
+  .artist-name {
+    position: relative; z-index: 1;
+    padding: 20px 20px 24px;
+    font-family: var(--font-display);
+    font-size: 22px; letter-spacing: 0.05em;
+    line-height: 1;
+  }
+  .artist-count {
+    font-size: 10px; font-family: var(--font-body);
+    letter-spacing: 0.15em; color: var(--fg-muted);
+    display: block; margin-top: 4px;
+  }
+
+  /* Artist placeholder colors */
+  .ap-1 { background: #1a1214; }
+  .ap-2 { background: #0d1a14; }
+  .ap-3 { background: #141820; }
+  .ap-4 { background: #1a1208; }
+  .ap-5 { background: #160d1a; }
+  .ap-6 { background: #0d1a16; }
+  .ap-7 { background: #1a1614; }
+  .ap-8 { background: #111618; }
+
+  .artist-placeholder-art {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display);
+    font-size: clamp(60px, 10vw, 120px);
+    color: rgba(255,255,255,0.04); letter-spacing: -0.02em;
+    line-height: 1;
+    word-break: break-all; text-align: center; padding: 10px;
+  }
+
+  /* ─── EDITORIAL BANNER ─── */
+  .editorial {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .editorial-panel {
+    aspect-ratio: 4/3; background: var(--bg2);
+    position: relative; overflow: hidden; cursor: pointer;
+    display: flex; align-items: flex-end;
+  }
+  .ed-gradient {
+    position: absolute; inset: 0;
+    transition: transform 0.8s ease;
+  }
+  .editorial-panel:hover .ed-gradient { transform: scale(1.03); }
+  .ed-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, transparent 55%);
+  }
+  .ed-content {
+    position: relative; z-index: 1; padding: 32px 36px; width: 100%;
+  }
+  .ed-label {
+    font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--fg-muted); margin-bottom: 10px;
+  }
+  .ed-title {
+    font-family: var(--font-display);
+    font-size: 40px; line-height: 0.95; letter-spacing: 0.02em; margin-bottom: 14px;
+  }
+  .ed-link {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--fg-muted); border-bottom: 1px solid rgba(240,237,230,0.2);
+    padding-bottom: 2px; display: inline-block;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .editorial-panel:hover .ed-link { color: var(--fg); border-color: var(--fg); }
+
+  .ed-bg-1 { background: linear-gradient(135deg, #1c1018 0%, #0e0a0c 100%); }
+  .ed-bg-2 { background: linear-gradient(135deg, #0a1218 0%, #060e14 100%); }
+
+  /* ─── NEWS SECTION ─── */
+  .news-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .news-card { background: var(--bg); padding: 36px 36px 40px; cursor: pointer; }
+  .news-card:hover .news-title { text-decoration: underline; text-underline-offset: 3px; }
+  .news-img {
+    aspect-ratio: 16/9; background: var(--bg2); margin-bottom: 24px; overflow: hidden;
+  }
+  .news-date {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--fg-muted); margin-bottom: 12px;
+  }
+  .news-title {
+    font-size: 15px; font-weight: 400; line-height: 1.4; letter-spacing: 0.01em;
+    margin-bottom: 10px;
+  }
+  .news-excerpt { font-size: 12px; color: var(--fg-muted); line-height: 1.6; }
+  .news-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--bg2), #1a1a1a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.1);
+  }
+
+  /* ─── NEWSLETTER ─── */
+  .newsletter {
+    padding: 80px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .newsletter-eyebrow {
+    font-size: 10px; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--fg-muted); margin-bottom: 20px;
+  }
+  .newsletter-title {
+    font-family: var(--font-display);
+    font-size: 48px; letter-spacing: 0.04em; margin-bottom: 36px;
+  }
+  .newsletter-form {
+    display: flex; justify-content: center; gap: 0; max-width: 480px; margin: 0 auto;
+  }
+  .newsletter-input {
+    flex: 1; background: none; border: 1px solid var(--border);
+    border-right: none; color: var(--fg); padding: 14px 20px;
+    font-family: var(--font-body); font-size: 13px;
+    outline: none; transition: border-color 0.2s;
+  }
+  .newsletter-input::placeholder { color: var(--fg-muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; }
+  .newsletter-input:focus { border-color: rgba(240,237,230,0.4); }
+  .newsletter-btn {
+    background: var(--fg); color: var(--bg); border: none; cursor: pointer;
+    padding: 14px 28px; font-family: var(--font-body);
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    transition: opacity 0.2s;
+  }
+  .newsletter-btn:hover { opacity: 0.88; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 60px 40px 40px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px; border-bottom: 1px solid var(--border);
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 26px; letter-spacing: 0.04em;
+    margin-bottom: 16px;
+  }
+  .footer-desc { font-size: 12px; color: var(--fg-muted); line-height: 1.7; margin-bottom: 24px; }
+  .footer-social { display: flex; gap: 16px; }
+  .footer-social a {
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--fg-muted); transition: color 0.2s;
+  }
+  .footer-social a:hover { color: var(--fg); }
+
+  .footer-col-title {
+    font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
+    margin-bottom: 20px; color: var(--fg);
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 12px; color: var(--fg-muted); transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--fg); }
+
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 24px 40px; font-size: 11px; color: var(--fg-muted);
+  }
+  .payment-icons { display: flex; gap: 8px; flex-wrap: wrap; }
+  .payment-icon {
+    background: rgba(240,237,230,0.08); border: 1px solid var(--border);
+    border-radius: 3px; padding: 4px 8px;
+    font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  /* ─── PRODUCT COLOR PATTERNS ─── */
+  .pp-black { background: #111; }
+  .pp-white { background: #e8e4dc; }
+  .pp-grey { background: #1e1e1e; }
+  .pp-dark { background: #141214; }
+
+  .pp-1 { background: radial-gradient(ellipse at center, #1e1a14 0%, #0d0b0a 100%); }
+  .pp-2 { background: radial-gradient(ellipse at center, #141e1a 0%, #0a0d0c 100%); }
+  .pp-3 { background: radial-gradient(ellipse at center, #141418 0%, #0a0a0c 100%); }
+  .pp-4 { background: radial-gradient(ellipse at center, #1a141a 0%, #0c0a0c 100%); }
+  .pp-5 { background: radial-gradient(ellipse at center, #181814 0%, #0c0c0a 100%); }
+  .pp-6 { background: radial-gradient(ellipse at center, #14181c 0%, #0a0c0e 100%); }
+  .pp-7 { background: radial-gradient(ellipse at center, #1c1414 0%, #0e0a0a 100%); }
+  .pp-8 { background: radial-gradient(ellipse at center, #141c14 0%, #0a0e0a 100%); }
+
+  .product-graphic {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .pg-line { height: 1px; background: rgba(255,255,255,0.12); }
+  .pg-rect { border: 1px solid rgba(255,255,255,0.08); border-radius: 2px; }
+
+  /* responsive */
+  @media (max-width: 1100px) {
+    .product-grid { grid-template-columns: repeat(3, 1fr); }
+    .artist-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav { display: none; }
+    .hero-content { left: 24px; bottom: 60px; }
+    .hero-title { font-size: 52px; }
+    .product-grid { grid-template-columns: repeat(2, 1fr); }
+    .artist-grid { grid-template-columns: repeat(2, 1fr); }
+    .editorial { grid-template-columns: 1fr; }
+    .news-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr 1fr; }
+    .section-header, .newsletter { padding: 40px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="ann-bar">Free shipping on orders over ¥20,000 — New 25AW Collection Available Now</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-logo"><a href="#">YOUR BRAND</a></div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#" class="has-drop">Products ∨</a>
+    <a href="#" class="has-drop">Artists ∨</a>
+    <a href="#">Contact</a>
+  </nav>
+  <div class="header-right">
+    <a href="#">Log in</a>
+    <a href="#" class="cart-btn">Cart (0)</a>
+  </div>
+</header>
+
+<!-- HERO SLIDER -->
+<div class="hero">
+  <div class="hero-slide active" id="slide-1">
+    <div class="hero-placeholder">
+      <div class="hero-placeholder-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">25 Autumn / Winter — New Release</p>
+      <h1 class="hero-title">NEW ORDER<br>× YOUR<br>BRAND</h1>
+      <a href="#" class="hero-cta">
+        Shop the Collection
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-slide" id="slide-2">
+    <div class="hero-placeholder" style="background: linear-gradient(135deg, #0d1218 0%, #080c10 100%);">
+      <div class="hero-placeholder-pattern"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Available Now — Limited Run</p>
+      <h1 class="hero-title">JOY<br>DIVISION<br>COLLAB</h1>
+      <a href="#" class="hero-cta">
+        Explore Now
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M3 8h10M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-nav">
+    <div class="hero-dot active" onclick="goSlide(0)"></div>
+    <div class="hero-dot" onclick="goSlide(1)"></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">T-Shirts</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Hoodies</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Sweatshirts</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Accessories</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">New Arrivals</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Limited Edition</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">25AW Collection</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">T-Shirts</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Hoodies</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Sweatshirts</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Accessories</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">New Arrivals</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">Limited Edition</span><span class="marquee-item marquee-sep">—</span>
+    <span class="marquee-item">25AW Collection</span><span class="marquee-item marquee-sep">—</span>
+  </div>
+</div>
+
+<!-- FEATURED COLLECTION -->
+<div class="section-header">
+  <h2 class="section-title">Featured Collection</h2>
+  <a href="#" class="view-all">View All</a>
+</div>
+
+<div class="product-grid">
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-1">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;padding:40px;">
+          <div class="pg-line" style="width:60%"></div>
+          <div class="pg-rect" style="width:55%;height:70px;display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.08em;color:rgba(255,255,255,0.35);">NEW ORDER</span>
+          </div>
+          <div class="pg-line" style="width:40%"></div>
+        </div>
+      </div>
+      <div class="img-hover pp-2">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:30px;">
+          <div style="width:100%;height:100%;border:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Back View</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× New Order Power Corruption & Lies LS Tee Black</p>
+      <p class="product-price">¥22,000</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-white" style="background:#e4e0d8;">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:16px;padding:40px;">
+          <div style="width:60%;height:1px;background:rgba(0,0,0,0.1)"></div>
+          <div style="border:1px solid rgba(0,0,0,0.1);width:55%;height:70px;display:flex;align-items:center;justify-content:center;border-radius:2px;">
+            <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.08em;color:rgba(0,0,0,0.25);">NEW ORDER</span>
+          </div>
+          <div style="width:40%;height:1px;background:rgba(0,0,0,0.1)"></div>
+        </div>
+      </div>
+      <div class="img-hover" style="background:#d8d4cc;">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:30px;">
+          <div style="width:100%;height:100%;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;">
+            <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(0,0,0,0.2);">Back View</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× New Order Power Corruption & Lies LS Tee White</p>
+      <p class="product-price">¥22,000</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-3">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;padding:30px;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:11px;letter-spacing:0.4em;color:rgba(255,255,255,0.18);text-transform:uppercase;">Technique</span>
+          <div style="width:80%;height:1px;background:rgba(255,255,255,0.08)"></div>
+          <div style="width:72%;height:90px;border:1px solid rgba(255,255,255,0.06);border-radius:3px;"></div>
+          <div style="width:80%;height:1px;background:rgba(255,255,255,0.08)"></div>
+        </div>
+      </div>
+      <div class="img-hover pp-4">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:30px;">
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Back View</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× New Order Technique MA-1 Jacket</p>
+      <p class="product-price">¥63,800</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-5">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:32px;">
+          <div style="display:flex;gap:6px;">
+            <div style="width:16px;height:16px;background:rgba(255,255,255,0.12);border-radius:50%;"></div>
+            <div style="width:16px;height:16px;background:rgba(255,255,255,0.06);border-radius:50%;"></div>
+            <div style="width:16px;height:16px;background:rgba(255,255,255,0.08);border-radius:50%;"></div>
+          </div>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:0.06em;color:rgba(255,255,255,0.2);">LOGO KNIT</span>
+          <div style="width:60%;height:1px;background:rgba(255,255,255,0.08)"></div>
+        </div>
+      </div>
+      <div class="img-hover pp-6">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:30px;">
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Back View</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× New Order Logo Knit Pullover Wine Red</p>
+      <p class="product-price">¥52,800</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-7">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:10px;padding:30px;">
+          <div style="width:70%;height:3px;background:rgba(255,255,255,0.08)"></div>
+          <div style="width:70%;height:3px;background:rgba(255,255,255,0.06)"></div>
+          <div style="width:70%;height:3px;background:rgba(255,255,255,0.04)"></div>
+          <div style="width:70%;height:3px;background:rgba(255,255,255,0.02)"></div>
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.15);margin-top:8px;">Unknown Pleasures</span>
+        </div>
+      </div>
+      <div class="img-hover pp-8">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:30px;">
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Back View</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× Joy Division Unknown Pleasures Sweat</p>
+      <p class="product-price">¥31,900</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-6">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;padding:36px;">
+          <div style="width:50%;height:50px;border:1px solid rgba(255,255,255,0.08)"></div>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:14px;letter-spacing:0.15em;color:rgba(255,255,255,0.18);">COVER ALL</span>
+        </div>
+      </div>
+      <div class="img-hover" style="background:#0e121a;">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;padding:30px;">
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Back View</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× New Order Power Corruption & Lies Cover All</p>
+      <p class="product-price">¥49,500</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap pp-1">
+      <div class="sold-out-badge">Sold Out</div>
+      <div class="img-main product-graphic" style="background:inherit;">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:14px;padding:36px;opacity:0.5;">
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:0.1em;color:rgba(255,255,255,0.3);">SONIC YOUTH</span>
+          <div style="width:60%;height:1px;background:rgba(255,255,255,0.08)"></div>
+          <span style="font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.15);">Multi Print</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× Sonic Youth Multi Print LS Tee Type-A</p>
+      <p class="product-price" style="text-decoration:line-through;opacity:0.5;">¥18,700</p>
+    </div>
+  </div>
+
+  <div class="product-card">
+    <div class="product-img-wrap">
+      <div class="img-main product-graphic pp-3">
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:12px;padding:30px;">
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">From</span>
+          <span style="font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:0.06em;color:rgba(255,255,255,0.18);">TECHNIQUE</span>
+          <div style="width:55%;height:1px;background:rgba(255,255,255,0.08)"></div>
+        </div>
+      </div>
+      <div class="img-hover pp-5">
+        <div style="display:flex;align-items:center;justify-content:center;height:100%;">
+          <span style="font-size:9px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(255,255,255,0.2);">Back View</span>
+        </div>
+      </div>
+    </div>
+    <div class="product-info">
+      <p class="product-name">× New Order Technique Sweatshirt</p>
+      <p class="product-price">from ¥34,100</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- EDITORIAL DOUBLE BANNER -->
+<div class="editorial">
+  <div class="editorial-panel">
+    <div class="ed-gradient ed-bg-1">
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.015) 0,rgba(255,255,255,0.015) 1px,transparent 0,transparent 50%);background-size:16px 16px;"></div>
+    </div>
+    <div class="ed-overlay"></div>
+    <div class="ed-content">
+      <p class="ed-label">25 Autumn / Winter</p>
+      <h3 class="ed-title">NEW ORDER<br>COLLAB<br>SERIES</h3>
+      <a href="#" class="ed-link">Shop Now</a>
+    </div>
+  </div>
+  <div class="editorial-panel">
+    <div class="ed-gradient ed-bg-2">
+      <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(255,255,255,0.015) 0,rgba(255,255,255,0.015) 1px,transparent 0,transparent 50%);background-size:16px 16px;"></div>
+    </div>
+    <div class="ed-overlay"></div>
+    <div class="ed-content">
+      <p class="ed-label">25 Spring / Summer</p>
+      <h3 class="ed-title">ARCHIVE<br>COLLECTION<br>SS25</h3>
+      <a href="#" class="ed-link">Explore</a>
+    </div>
+  </div>
+</div>
+
+<!-- ARTIST SECTION -->
+<div class="section-header">
+  <h2 class="section-title">Shop by Artist</h2>
+  <a href="#" class="view-all">All Artists</a>
+</div>
+
+<div class="artist-grid">
+
+  <div class="artist-card">
+    <div class="artist-bg ap-1">
+      <div class="artist-placeholder-art">NO</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">New Order <span class="artist-count">17 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-2">
+      <div class="artist-placeholder-art">JD</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Joy Division <span class="artist-count">5 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-3">
+      <div class="artist-placeholder-art">SP</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Smashing Pumpkins <span class="artist-count">15 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-4">
+      <div class="artist-placeholder-art">SY</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Sonic Youth <span class="artist-count">27 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-5">
+      <div class="artist-placeholder-art">BB</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Beastie Boys <span class="artist-count">4 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-6">
+      <div class="artist-placeholder-art">JQ</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Jamiroquai <span class="artist-count">8 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-7">
+      <div class="artist-placeholder-art">2P</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Tupac <span class="artist-count">4 Items</span></div>
+  </div>
+
+  <div class="artist-card">
+    <div class="artist-bg ap-8">
+      <div class="artist-placeholder-art">EM</div>
+    </div>
+    <div class="artist-overlay"></div>
+    <div class="artist-name">Eminem <span class="artist-count">6 Items</span></div>
+  </div>
+
+</div>
+
+<!-- NEWS / POSTS -->
+<div class="section-header">
+  <h2 class="section-title">Latest News</h2>
+  <a href="#" class="view-all">All Posts</a>
+</div>
+
+<div class="news-grid">
+  <div class="news-card">
+    <div class="news-img">
+      <div class="news-img-placeholder">Image</div>
+    </div>
+    <p class="news-date">April 28, 2026</p>
+    <h3 class="news-title">Golden Week Holiday — Shipping Schedule Notice</h3>
+    <p class="news-excerpt">Customer support and shipping operations during the holiday period (May 2–6). Please review the schedule before placing your order.</p>
+  </div>
+  <div class="news-card">
+    <div class="news-img">
+      <div class="news-img-placeholder">Image</div>
+    </div>
+    <p class="news-date">April 10, 2026</p>
+    <h3 class="news-title">Gift with Purchase Campaign — Joy Division × New Order</h3>
+    <p class="news-excerpt">Special badge giveaway campaign to celebrate our official Joy Division / New Order collaboration for the 25AW season. Limited while stocks last.</p>
+  </div>
+  <div class="news-card">
+    <div class="news-img">
+      <div class="news-img-placeholder">Image</div>
+    </div>
+    <p class="news-date">February 14, 2026</p>
+    <h3 class="news-title">25AW Official Collection — Now Available</h3>
+    <p class="news-excerpt">The full 25 Autumn/Winter lineup is live. Featuring exclusive artist collaborations, limited edition apparel, and new accessories.</p>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="newsletter">
+  <p class="newsletter-eyebrow">Stay Connected</p>
+  <h2 class="newsletter-title">Receive Special Offers &amp;<br>First Look at New Products</h2>
+  <div class="newsletter-form">
+    <input type="email" class="newsletter-input" placeholder="Enter your email address">
+    <button class="newsletter-btn">Subscribe</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">YOUR BRAND</div>
+    <p class="footer-desc">Official merchandise collaborations with iconic artists. Designed and crafted in Japan, shipped worldwide.</p>
+    <div class="footer-social">
+      <a href="#">Instagram</a>
+      <a href="#">Email</a>
+    </div>
+  </div>
+  <div>
+    <p class="footer-col-title">Products</p>
+    <div class="footer-links">
+      <a href="#">All Items</a>
+      <a href="#">T-Shirts</a>
+      <a href="#">Hoodies</a>
+      <a href="#">Sweatshirts</a>
+      <a href="#">Accessories</a>
+    </div>
+  </div>
+  <div>
+    <p class="footer-col-title">Artists</p>
+    <div class="footer-links">
+      <a href="#">New Order</a>
+      <a href="#">Joy Division</a>
+      <a href="#">Sonic Youth</a>
+      <a href="#">Smashing Pumpkins</a>
+      <a href="#">Beastie Boys</a>
+    </div>
+  </div>
+  <div>
+    <p class="footer-col-title">Support</p>
+    <div class="footer-links">
+      <a href="#">Contact</a>
+      <a href="#">Return Policy</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Legal Notice</a>
+      <a href="#">Shipping Info</a>
+    </div>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <span>© 2026 YOUR BRAND. Powered by Shopify.</span>
+  <div class="payment-icons">
+    <span class="payment-icon">Visa</span>
+    <span class="payment-icon">Mastercard</span>
+    <span class="payment-icon">Amex</span>
+    <span class="payment-icon">Apple Pay</span>
+    <span class="payment-icon">Google Pay</span>
+    <span class="payment-icon">Shop Pay</span>
+  </div>
+</div>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+
+  function goSlide(i) {
+    slides[current].classList.remove('active');
+    dots[current].classList.remove('active');
+    current = i;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+  }
+
+  setInterval(() => { goSlide((current + 1) % slides.length); }, 5000);
+</script>
+
+</body>
+</html>
